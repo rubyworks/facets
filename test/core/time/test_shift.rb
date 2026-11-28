@@ -130,6 +130,23 @@ test_case Time do
       r.assert == e
     end
 
+    test "a day past the end of the new month becomes its last day" do
+      Time.utc(2026, 1,31).shift(1, :month).assert == Time.utc(2026, 2,28)
+      Time.utc(2024, 1,31).shift(1, :month).assert == Time.utc(2024, 2,29)
+      Time.utc(2026, 3,31).shift(-1, :month).assert == Time.utc(2026, 2,28)
+      Time.utc(2026, 5,31).shift(13, :months).assert == Time.utc(2027, 6,30)
+    end
+
+    test "a year from February 29 is February 28" do
+      Time.utc(2024, 2,29).shift(1, :year).assert == Time.utc(2025, 2,28)
+      Time.utc(2024, 2,29).shift(4, :years).assert == Time.utc(2028, 2,29)
+    end
+
+    test "a year and a month together" do
+      Time.utc(2026, 1,15).shift(1, :year, 1, :month).assert == Time.utc(2027, 2,15)
+      Time.utc(2026, 1,15).shift(1, :month, 1, :year).assert == Time.utc(2027, 2,15)
+    end
+
   end
 
 end
