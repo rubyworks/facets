@@ -61,6 +61,12 @@ Changes:
     3, and a year after February 29 was March 1. It now gives the last
     day of the month, and so do `Time#ago`, `#hence`, `#in` and `#less`.
 
+* Housekeeping
+
+  * Removed the last code for Ruby 1.8, in `String#edit_distance`,
+    `Kernel#object_hexid` and `Kernel#hierarchical_send`. Nothing changes
+    on a supported Ruby.
+
 ## 4.2.0 / 2026-11-17
 
 This release brings back four libraries that began in Facets and were
