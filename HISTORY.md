@@ -28,6 +28,14 @@ Changes:
     prepended module, to take a duration. An earlier Duration, by Matthew
     Harris, was once in Facets and went to the RichUnits gem with
     `times.rb`; this one is rewritten.
+  * `facets/bytes`, loaded with `require 'facets/bytes'`, gives numbers
+    sizes in bytes: `2.megabytes` is 2097152. The units run from
+    `kilobytes` to `yottabytes`, each 1024 of the one before, with their
+    singulars, and `bytes` is the number itself. The names and results
+    are those of ActiveSupport, whose own methods are the ones used where
+    it is loaded; `yottabytes` is an addition. An earlier `bytes.rb` in
+    Facets, deprecated in 2.5.0 for the RichUnits gem, counted in bits,
+    so that a byte was 8.
   * `Numeric#strfbytes` formats a number of bytes in the largest unit
     that fits: `3000000.strfbytes` is `"2.86 MB"`. A format string sets
     how the number is shown: `1536.strfbytes('%.0f')` is `"2 KB"`. The

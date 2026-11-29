@@ -16,6 +16,8 @@ class Numeric
   #   (1000 / 1.kilo)        #=> 1
   #   (1024 / 1.kibi)        #=> 1
   #
+  # For sizes in bytes (`2.megabytes`), see facets/bytes.
+  #
   # Thanks to Rich Kilmer and bytes.rb which inspired this library.
 
   module Multipliers
@@ -50,13 +52,6 @@ class Numeric
     def tebi ; self * 1024**4 ; end
     def pebi ; self * 1024**5 ; end
     def exbi ; self * 1024**6 ; end
-
-    # Bits and Bytes
-
-    #def bit   ; self ; end
-    #def bits  ; self ; end
-    #def byte  ; self * 8 ; end
-    #def bytes ; self * 8 ; end
   end
 
   include Multipliers
