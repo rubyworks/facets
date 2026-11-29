@@ -26,7 +26,6 @@ module Kernel
   #
   # @todo Include singleton class?
   def hierarchical_send(method_name, *args, &block)
-    method_name = method_name.to_s if RUBY_VERSION < '1.9'
     this = self
     self.class.hierarchically do |anc|
       ## is there really no better way to check for the method?

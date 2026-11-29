@@ -2,18 +2,10 @@ module Kernel
 
   ARCH_SIZE = (['a'].pack('P').length > 4 ? 64 : 32)
 
-  if RUBY_VERSION < '1.9'
-    if ARCH_SIZE == 64
-      HEXID_TEMPLATE = "0x%012x"
-    else
-      HEXID_TEMPLATE = "0x%x"
-    end
+  if ARCH_SIZE == 64
+    HEXID_TEMPLATE = "0x%014x"
   else
-    if ARCH_SIZE == 64
-      HEXID_TEMPLATE = "0x%014x"
-    else
-      HEXID_TEMPLATE = "0x%x"
-    end
+    HEXID_TEMPLATE = "0x%x"
   end
 
   # Returns the object id as a string in hexideciaml,
