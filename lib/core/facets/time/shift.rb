@@ -21,11 +21,25 @@ class Time
   #
   #   t.shift(:days=>4, :hours=>3)  #=>  Time.utc(2010,10,14,3,0,0)
   #
+  # A month or a year later is the same day of the month, or the last day
+  # of the month if it is shorter.
+  #
+  #   Time.utc(2026,1,31).shift(1, :month)  #=>  Time.utc(2026,2,28)
+  #
   def shift(*time_units)
     time_hash = Hash===time_units.last ? time_units.pop : {}
     time_units = time_units.flatten
     time_units << :seconds if time_units.size % 2 == 1
     time_hash.each{ |units, number| time_units << number; time_units << units }
+
+    # Months and years go by the calendar. A day past the end of the new
+    # month, as with a month after January 31, becomes its last day.
+    shift_months = lambda do |t, months|
+      y, m = (t.year * 12 + t.month - 1 + months.to_i).divmod(12)
+      m += 1
+      last = (Time.utc(y + m / 12, m % 12 + 1, 1) - 86400).day
+      t.set(:year => y, :month => m, :day => [t.day, last].min)
+    end
 
     time = self
     time_units.each_slice(2) do |number, units|
@@ -33,18 +47,9 @@ class Time
       time = (
         case units.to_s.downcase.to_sym
         when :years, :year
-          time.set( :year=>(year + number) )
+          shift_months.call(time, number * 12)
         when :months, :month
-          if number > 0
-            new_month = ((month + number - 1) % 12) + 1
-            y = (number / 12) + (new_month < month ? 1 : 0)
-            time.set(:year => (year + y), :month => new_month)
-          else
-            number = -number
-            new_month = ((month - number - 1) % 12) + 1
-            y = (number / 12) + (new_month > month ? 1 : 0)
-            time.set(:year => (year - y), :month => new_month)
-          end
+          shift_months.call(time, number)
         when :weeks, :week
           time + (number * 604800)
         when :days, :day

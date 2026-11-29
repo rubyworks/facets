@@ -15,6 +15,19 @@ Changes:
   * `String#each_paragraph` and `String#each_sentence` iterate over them.
     All four load with `require 'facets'`. They come from the Language
     gem, rewritten.
+  * `Duration`, loaded with `require 'facets/duration'`, is a length of
+    time made from a number: `2.hours`, `1.day + 12.hours`, `3.days.ago`,
+    `Time.now + 90.minutes`. Months and years follow the calendar, so a
+    month after January 31 is the last day of February; days and weeks
+    keep the time of day when the clocks change. A duration converts to
+    and compares by its number of seconds, and `to_h` and `strftime`
+    break it down into other units: `100000.seconds.strftime('%h:%02m:%02s')`
+    is `"27:46:40"`. The names and results are those of ActiveSupport's
+    durations, and where ActiveSupport is loaded its own Numeric methods
+    are the ones used. `Time#+` and `Time#-` are extended, with a
+    prepended module, to take a duration. An earlier Duration, by Matthew
+    Harris, was once in Facets and went to the RichUnits gem with
+    `times.rb`; this one is rewritten.
   * `Numeric#strfbytes` formats a number of bytes in the largest unit
     that fits: `3000000.strfbytes` is `"2.86 MB"`. A format string sets
     how the number is shown: `1536.strfbytes('%.0f')` is `"2 KB"`. The
@@ -32,6 +45,13 @@ Changes:
     superclass. And a missing constant is an error again unless a
     `const_missing` callback supplies it, whose value is now returned.
 
+
+* Bug fixes
+
+  * `Time#shift` by months or years gave a day in the following month
+    when the new month was too short: a month after January 31 was March
+    3, and a year after February 29 was March 1. It now gives the last
+    day of the month, and so do `Time#ago`, `#hence`, `#in` and `#less`.
 
 ## 4.2.0 / 2026-11-17
 
@@ -131,7 +151,7 @@ Facets gets out of Ruby's way.
 
 Changes:
 
-* Bug Fixes
+* Bug fixes
 
   * `Hash#count`, loaded by `require 'facets'`, gives Ruby's own answers
     again. Facets' version counted values rather than key-value pairs, which
@@ -264,7 +284,7 @@ several methods that broke on Ruby 3.
 
 Changes:
 
-* Bug Fixes
+* Bug fixes
 
   * Security: `require 'facets/shellwords'` replaced Ruby's
     `Shellwords.escape`, and with it `String#shellescape`, with a fallback
@@ -376,7 +396,7 @@ Changes:
   * `Kernel#silence` now does the stream silencing itself; `silently`,
     `silence_stderr` and `silence_stdout` use it and do not warn.
 
-* Bug Fixes
+* Bug fixes
 
   * `Hash#to_options` and `#to_options!` now exist. `facets/hash/to_options`
     only loaded `symbolize_keys` and never defined the aliases.
@@ -421,7 +441,7 @@ Patch release with cross-version fixes surfaced by CI on Ruby 3.1–3.4.
 
 Changes:
 
-* Bug Fixes
+* Bug fixes
 
   * Fix `Range.intersection` on Ruby 3.1 and 3.2. It relied on `Range#overlap?`,
     which only exists in Ruby 3.3+; replaced with an explicit overlap test that
@@ -458,7 +478,7 @@ Changes:
   * Add `PIC` — COBOL-style edited-picture pattern matching as a simple
     alternative to regular expressions.
 
-* Bug Fixes
+* Bug fixes
 
   * Fix `LoadError` on `require 'facets'`: remove stale `require_relative`
     lines left pointing at removed method files, and correct the
@@ -520,7 +540,7 @@ Changes:
   * Make `Kernel#try` ActiveSupport-compatible (supports block form and `try!`).
     Facets' Tee/Functor form retained as extra feature.
 
-* Bug Fixes
+* Bug fixes
 
   * Fix `Math.gini_coefficient` referencing `self` instead of `array` parameter. (PR#302)
   * Fix typo in `Array#after` doc. (PR#283)
@@ -651,7 +671,7 @@ Changes:
   * Improvements on compatability with ActiveSupport.
   * Enumerable#from and #thru return empty set when index is out of bounds.
 
-* Bug Fixes
+* Bug fixes
 
   * Fix `Enumerable#key_by`.
   * Fix `Enumerable#sum` to take initial value.
@@ -705,7 +725,7 @@ Changes:
   * Rename Range#to_r to Range#to_rng, since #to_r is now for Rational.  
   * Rename Kernel#eigen to #meta.
 
-* Bug Fixes
+* Bug fixes
 
   * Fix Platform#inspect.
 
@@ -779,7 +799,7 @@ Changes:
 
   * Rename Enumerable#has? to #incase?.
 
-* Bug Fixes
+* Bug fixes
 
   * Fix Hash#rekey to keep default_proc.
   * Fix Binding#self to not be defined for Rubinius.
@@ -815,7 +835,7 @@ Changes:
   * Add uncommon Module#method_clash method.
   * Add uncommon Class#singleton? method.
 
-* Bug Fixes
+* Bug fixes
 
   * Fix Module#redefine_method to use #remove_method.
   * Fix Kernel#object_hexid, or at least try to do so again.
@@ -849,7 +869,7 @@ Changes:
   * Moved CPU byte order methods from RBConfig to Platform class
   * General improvements to Platform class API
 
-* Bug Fixes
+* Bug fixes
 
   * Module#redefine_method need not check pre-existence of method
   * Fix string/unquote.rb recursive require
@@ -972,7 +992,7 @@ Changes:
   * Move module/enclosure.rb to optional TOUR libs
   * Move kernel/instance_exec to option TOUR libs
 
-* Bug Fixes
+* Bug fixes
 
   * Fix Fixed Hash#rekey! from clobbering previous keys
   * Fix Exception#raised? is a class method
@@ -1017,7 +1037,7 @@ endeavering into more extensive work for the next major release.
   * Removed opencollection.rb, moved to new library
   * Removed ansicode.rb, use ansi gem
 
-* Bug Fixes
+* Bug fixes
 
   * changed Numeric#length to return self, not to_s.self
   * Fix mispelling of Class#descendants
@@ -1908,7 +1928,7 @@ Changes:
   * Added enumerable/combinations.
   * Added openhash and tracepoint.
 
-* Bug Fixes
+* Bug fixes
 
   * Fixed bug with #peek in stackable.
   * Fixed bug in Kernel#object_hexid.
@@ -2115,7 +2135,7 @@ Changes:
 
   * Removed tracepoint.rb.
 
-* Bug Fixes
+* Bug fixes
 
   * Fixed bug in command.rb that clobbered options.
   * Fixed options bug in command.rb.
@@ -2148,7 +2168,7 @@ Changes:
   * Added -q option to zip method in ZipUtils.
   * Ok. #p is back. This will in fact be in 1.9, so we're good.
 
-* Bug Fixes
+* Bug fixes
 
   * Fixed bug in Enumerable#cluster_by which returned nil instead of [].
   * Fixed minor bug in arguments.rb that prevented proper repeat parameters.
@@ -2189,7 +2209,7 @@ Changes:
   * Rename #p to #q, because of multiple args problem.
   * Allow Class#initializer to return the attribute names.
 
-* Bug Fixes
+* Bug fixes
 
   * Fixe return bug in hash/op.rb.
   * Fixe bug with Dictionary#initialize.
@@ -2310,7 +2330,7 @@ Changes:
 
   * Added Oliver Renaud to the AUTHORS list (oops!)
 
-* Bug Fixes
+* Bug fixes
 
   * Fix requires in `cut.rb` and `attributes.rb`.
   * Fix `String#brief` in `format.rb`.
@@ -2668,7 +2688,7 @@ Changes:
   * deprecated (yored!) module/inject; what a silly method
   * deprecated kernel/require_facet (no longer needed)
 
-* Bug Fixes
+* Bug fixes
 
   * Fix enumerable/partition_by.
   * memoize should now work at toplevel
@@ -2846,7 +2866,7 @@ Changes:
   * Improve String#singular and plural.
   * Improve #normalize_keys to take a proc instead of a "send" parameter.
 
-* Bug Fixes
+* Bug fixes
 
   * Add #to_a to OpenObject.
   * Fix instance_interception test.
@@ -2906,7 +2926,7 @@ Changes:
   * Deprecate generate_method_name and generate_instance_method_name.
   * Deprecate `::key_new` and `:value_new`, use ::new.by_key and ::new.by_value instead.
 
-* Bug Fixes
+* Bug fixes
 
   * Fix to nilclass#status (accept single parameter).
   * Adjustments to stringify_keys, record normalize_keys.
@@ -2945,7 +2965,7 @@ Changes:
 
 Changes:
 
-* Bug Fixes
+* Bug fixes
 
   * The `#method missing` in HtmlBuilder effected by BasicObject fix
     (use __self__.method instead of __method__).
@@ -2989,7 +3009,7 @@ Changes:
 
   * Adjusted BasicObject slightly, further reducing unhidden methods.
 
-* Bug Fixes
+* Bug fixes
 
   * Fixed bug in BasicObject#__self__.
 
