@@ -1,38 +1,38 @@
 class Integer
 
-  # Scale names used by #to_words, by powers of a thousand.
+  # Scale names used by #in_words, by powers of a thousand.
   WORDS_SCALES = %w[
     thousand million billion trillion quadrillion quintillion sextillion
     septillion octillion nonillion decillion
   ].freeze
 
-  # Names of zero to nineteen, used by #to_words.
+  # Names of zero to nineteen, used by #in_words.
   WORDS_ONES = %w[
     zero one two three four five six seven eight nine ten eleven twelve
     thirteen fourteen fifteen sixteen seventeen eighteen nineteen
   ].freeze
 
-  # Names of the tens, used by #to_words.
+  # Names of the tens, used by #in_words.
   WORDS_TENS = %w[
     zero ten twenty thirty forty fifty sixty seventy eighty ninety
   ].freeze
 
   # The number spelled out in English words.
   #
-  #   0.to_words        #=> "zero"
-  #   42.to_words       #=> "forty-two"
-  #   115.to_words      #=> "one hundred fifteen"
-  #   -7.to_words       #=> "minus seven"
-  #   1_000_001.to_words  #=> "one million one"
+  #   0.in_words        #=> "zero"
+  #   42.in_words       #=> "forty-two"
+  #   115.in_words      #=> "one hundred fifteen"
+  #   -7.in_words       #=> "minus seven"
+  #   1_000_001.in_words  #=> "one million one"
   #
   # The scales are the short ones, a billion being a thousand million,
   # and go up to decillions. A larger number raises a RangeError.
   #
   # CREDIT: Glenn P. Parker, Trans
 
-  def to_words
+  def in_words
     return WORDS_ONES[0] if zero?
-    return "minus #{abs.to_words}" if negative?
+    return "minus #{abs.in_words}" if negative?
 
     groups = digits(1000)
     if groups.size > WORDS_SCALES.size + 1
