@@ -28,6 +28,11 @@ Changes:
     prepended module, to take a duration. An earlier Duration, by Matthew
     Harris, was once in Facets and went to the RichUnits gem with
     `times.rb`; this one is rewritten.
+  * `Integer#numeral` spells a number out in English: `42.numeral` is
+    `"forty-two"` and `-1200.numeral` is `"minus one thousand two
+    hundred"`. It goes up to decillions and loads with `require 'facets'`.
+    It comes from the English gem, where it stopped at billions;
+    rewritten.
   * `facets/bytes`, loaded with `require 'facets/bytes'`, gives numbers
     sizes in bytes: `2.megabytes` is 2097152. The units run from
     `kilobytes` to `yottabytes`, each 1024 of the one before, with their
