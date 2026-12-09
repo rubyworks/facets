@@ -55,6 +55,17 @@ Changes:
     stem of an English word by the Porter stemming algorithm:
     `"connected".stem` and `"connection".stem` are both `"connect"`. It
     comes from the English gem, where it was `stem_porter`.
+  * `Inflect`, loaded with `require 'facets/inflect'`, gives the plural
+    and singular of English nouns: `"goose".plural` is `"geese"` and
+    `"tomatoes".singular` is `"tomato"`. Words and endings can be added
+    with `Inflect.word` and `Inflect.rule`. `pluralize` and `singularize`
+    are other names for the two, and where ActiveSupport is loaded its
+    own are the ones used. It comes from the English gem, with these
+    changes: an irregular word no longer applies to the end of a longer
+    word, so that "price" is not treated as "rice" nor "human" as "man";
+    words ending in a, as "camera" and "delta", take an s, where they
+    became "camerum" and "deltum"; capitals are kept; and a rule added
+    after the first use takes effect.
   * `NoBacksies`, loaded with `require 'facets/no_backsies'`, adds to
     Ruby's callback methods with blocks, without redefining them:
     `callback(:method_added){ |name| ... }` in a class that includes
