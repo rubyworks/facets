@@ -1,9 +1,7 @@
 class String
 
-  # The Porter stemming algorithm, by Martin Porter.
-  #
-  #   Porter, 1980, An algorithm for suffix stripping, Program, Vol. 14,
-  #   no. 3, pp 130-137.
+  # The Porter stemming algorithm, by Martin Porter ("An algorithm for
+  # suffix stripping", Program, Vol. 14, no. 3, 1980, pp 130-137).
   #
   # The algorithm is in the public domain. This Ruby version is based
   # on Ray Pereda's stemmable.rb (2003), itself from the Perl version.
