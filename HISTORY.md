@@ -46,6 +46,15 @@ Changes:
     how the number is shown: `1536.strfbytes('%.0f')` is `"2 KB"`. The
     units are powers of 1024 and go up to YB. It comes from the RichUnits
     gem, where it stopped at TB.
+  * `String#soundex` gives the Soundex code of a word, the same for
+    words that sound alike: `"Robert".soundex` and `"Rupert".soundex`
+    are both `"R163"`. It is the algorithm as Knuth gives it, and is nil
+    for a string that is empty or not all letters. It loads with
+    `require 'facets'` and comes from the English gem, rewritten.
+  * `String#stem`, loaded with `require 'facets/string/stem'`, gives the
+    stem of an English word by the Porter stemming algorithm:
+    `"connected".stem` and `"connection".stem` are both `"connect"`. It
+    comes from the English gem, where it was `stem_porter`.
   * `NoBacksies`, loaded with `require 'facets/no_backsies'`, adds to
     Ruby's callback methods with blocks, without redefining them:
     `callback(:method_added){ |name| ... }` in a class that includes
