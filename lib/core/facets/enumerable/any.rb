@@ -6,8 +6,8 @@ module Enumerable
   # sent to each element, and the answer is whether any element
   # answered true.
   #
-  #   [1,2,3].any > 2         #=> true
-  #   [1,2,3].any > 3         #=> false
+  #   ([1,2,3].any > 2)       #=> true
+  #   ([1,2,3].any > 3)       #=> false
   #   %w[ab cd].any.start_with?('c')  #=> true
   #
   # Not loaded by `require 'facets'`, so as to keep company with #all.

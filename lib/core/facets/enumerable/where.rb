@@ -5,7 +5,7 @@ module Enumerable
   # A higher-order form of #select. The message sent to the result is
   # sent to each element, and those that answer true are kept.
   #
-  #   [1,2,3].where > 1                     #=> [2,3]
+  #   ([1,2,3].where > 1)                   #=> [2,3]
   #   %w[apple kiwi plum].where.include?('p')  #=> ["apple", "plum"]
   #
   # A Functor answers == and != itself, so for equality use #eql?:
