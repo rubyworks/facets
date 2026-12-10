@@ -77,10 +77,25 @@ Changes:
     callback. A callback added in a subclass is no longer added to its
     superclass. And a missing constant is an error again unless a
     `const_missing` callback supplies it, whose value is now returned.
+  * Five higher-order Enumerable methods, which return a Functor that
+    takes the next message. `accrue` is a form of `inject`:
+    `[1,2,3].accrue.+` is 6, and unlike `inject(:sym)` it passes
+    arguments and a block on, as in `hashes.accrue.merge { ... }`.
+    `where` is a form of `select`: `[1,2,3].where > 1` is `[2,3]`.
+    `having` selects by an attribute: `people.having.age >= 18`. `all`
+    and `any` are forms of `all?` and `any?`: `[1,2,3].all > 0` is true.
+    `accrue` loads with `require 'facets'`. The other four must be
+    required on their own (`require 'facets/enumerable/where'`), as
+    `where`, `having` and `all` are ActiveRecord query names. A Functor
+    answers `==` itself, so test equality with `eql?`:
+    `[1,2,3].where.eql?(2)`. They come from the Functor project, which
+    is retired; its `having` no longer loaded and is fixed.
 
 
 * Bug fixes
 
+  * `Kernel#not` dropped the block: `[1,2].not.any? { |x| x > 5 }` was
+    false. It now passes the block on and gives true.
   * `Time#shift` by months or years gave a day in the following month
     when the new month was too short: a month after January 31 was March
     3, and a year after February 29 was March 1. It now gives the last
