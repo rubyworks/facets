@@ -16,7 +16,7 @@ module FileUtils
     return stage_directory if options[:noop] || options[:dryrun]
 
     stage_directory, source_directory = stage_directory.to_s, source_directory.to_s
-    ## ensure existance of staging area
+    ## ensure existence of staging area
     rm_r(stage_directory) if File.directory?(stage_directory)
     mkdir_p(stage_directory)
     ## link files into staging area
