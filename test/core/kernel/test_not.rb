@@ -46,6 +46,13 @@ test_case Kernel do
       r.assert == false
     end
 
+    test "passes a block on" do
+      r = [1,2].not.any? { |x| x > 5 }
+      r.assert == true
+      r = [1,9].not.any? { |x| x > 5 }
+      r.assert == false
+    end
+
   end
 
 end

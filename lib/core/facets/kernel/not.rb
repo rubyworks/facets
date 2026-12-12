@@ -12,25 +12,13 @@ module Kernel
 
   # Inversion functor.
   #
-  #   true.not.nil?  #=> true
+  #   true.not.nil?                    #=> true
+  #   [1,2].not.any? { |x| x > 5 }     #=> true
   #
   def not
-    Functor.new(&method(:not_send).to_proc)
-  end
-
-  ## TODO: When we no longer need to support 1.8.6 we can use:
-  ## 
-  ## def not
-  ##   Functor.new do |op, *a, &b|
-  ##     !__send__(op, *a, &b)
-  ##   end
-  ## end
-
-  private
-
-  #
-  def not_send(op, *a, &b)
-    !__send__(op, *a)
+    Functor.new do |op, *a, &b|
+      !__send__(op, *a, &b)
+    end
   end
 
 end

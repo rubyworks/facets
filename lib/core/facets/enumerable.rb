@@ -1,4 +1,7 @@
+require_relative 'enumerable/accrue.rb'
 require_relative 'enumerable/accumulate.rb'
+#require_relative 'enumerable/all.rb'     # opt-in: an ActiveRecord query name
+#require_relative 'enumerable/any.rb'     # opt-in: pairs with all
 #require_relative 'enumerable/associate.rb'
 require_relative 'enumerable/cluster.rb'
 require_relative 'enumerable/collect_with_index.rb'
@@ -14,6 +17,7 @@ require_relative 'enumerable/find_yield.rb'
 require_relative 'enumerable/frequency.rb'
 require_relative 'enumerable/graph.rb'
 #require_relative 'enumerable/hashify.rb'
+#require_relative 'enumerable/having.rb'  # opt-in: an ActiveRecord query name
 require_relative 'enumerable/incase.rb'
 require_relative 'enumerable/key_by'
 require_relative 'enumerable/map_by.rb'
@@ -36,5 +40,6 @@ require_relative 'enumerable/value_by'
 #require_relative 'enumerable/unassociate.rb'
 require_relative 'enumerable/uniq_by.rb'
 require_relative 'enumerable/visit.rb'
+#require_relative 'enumerable/where.rb'   # opt-in: an ActiveRecord query name
 require_relative 'enumerable/zip_map.rb'
 
