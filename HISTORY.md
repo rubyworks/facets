@@ -101,6 +101,17 @@ Changes:
     3, and a year after February 29 was March 1. It now gives the last
     day of the month, and so do `Time#ago`, `#hence`, `#in` and `#less`.
 
+* Deprecations
+
+  * Every deprecation warning now says what to use instead.
+    `Kernel#load_relative` names `load(File.expand_path(path, __dir__))`
+    and `require_relative`, and `facets/load_monitor`, which no longer
+    does anything, names `$LOADED_FEATURES`.
+  * Three old names, deprecated until now only in comments, now warn,
+    and will be removed after 2027-09-30: `Enumerable#cluster_by` (use
+    `#organize_by`), `Enumerable#map_detect` (use `#find_yield`) and
+    `Array#collisions` (use `#commonality`).
+
 * Housekeeping
 
   * Removed the last code for Ruby 1.8, in `String#edit_distance`,

@@ -22,11 +22,22 @@ test_case Array do
 
   method :collisions do
 
-    test "alias for commonality" do
+    test "old name for commonality" do
       a = [1,2,2,3,3,3]
       e = { 2 => [2,2], 3 => [3,3,3] }
       r = a.collisions
       r.assert == e
+    end
+
+    test "passes the block on" do
+      r = [1,2,2,3,3,3].collisions{ |x| x > 2 }
+      r.assert == {false=>[1, 2, 2], true=>[3, 3, 3]}
+    end
+
+    test "warns that it's deprecated, naming what to use instead" do
+      warnings = WarningRecorder.record { [1,1].collisions }
+      warnings.size.assert == 1
+      warnings.first.assert =~ /commonality/
     end
 
   end
