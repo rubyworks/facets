@@ -42,8 +42,12 @@ class Array
     return result
   end
 
-  # Deprecated: Alias for #commonality.
-  alias collisions commonality
+  # @deprecated Use #commonality instead.
+  #   Scheduled for removal after 2027-09-30.
+  def collisions(&block)
+    warn "Array#collisions is deprecated. Use Array#commonality instead. It will be removed after 2027-09-30.", uplevel: 1
+    commonality(&block)
+  end
 
 end
 

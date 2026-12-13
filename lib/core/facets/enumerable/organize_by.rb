@@ -12,8 +12,12 @@ module Enumerable
     group_by(&b).sort.transpose.pop || []   # group_by(&b).values ?
   end
 
-  # DEPRECATED: Name changed to avoid confusion with #cluster.
-  alias cluster_by organize_by
+  # @deprecated Use #organize_by instead, renamed to avoid confusion
+  #   with #cluster. Scheduled for removal after 2027-09-30.
+  def cluster_by(&b)
+    warn "Enumerable#cluster_by is deprecated. Use Enumerable#organize_by instead. It will be removed after 2027-09-30.", uplevel: 1
+    organize_by(&b)
+  end
 
 end
 

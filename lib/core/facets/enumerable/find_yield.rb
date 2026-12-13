@@ -33,10 +33,12 @@ module Enumerable
     fallback
   end
 
-  # Alias for #find_yield.
-  #
-  # DEPRECATE: This has been renamed to #find_yield.
-  alias_method :map_detect, :find_yield
+  # @deprecated Use #find_yield instead, its new name.
+  #   Scheduled for removal after 2027-09-30.
+  def map_detect(fallback=nil, &block)
+    warn "Enumerable#map_detect is deprecated. Use Enumerable#find_yield instead. It will be removed after 2027-09-30.", uplevel: 1
+    find_yield(fallback, &block)
+  end
 
 end
 

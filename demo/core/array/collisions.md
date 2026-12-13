@@ -1,6 +1,7 @@
 ## Array#collisions
 
-_alias for Array#commonality_.
+_Deprecated: use Array#commonality, which this calls. It will be removed
+after 2027-09-30._
 
     require 'facets/array/collisions'
 

@@ -86,9 +86,20 @@ test_case Enumerable do
 
   method :map_detect do
 
-    test "old alias for #find_yield" do
+    test "old name for #find_yield" do
       r = [true].map_detect{ |value| value }
       r.assert == true
+    end
+
+    test "passes the fallback on" do
+      r = [false].map_detect(1){ |value| value }
+      r.assert == 1
+    end
+
+    test "warns that it's deprecated, naming what to use instead" do
+      warnings = WarningRecorder.record { [true].map_detect{ |value| value } }
+      warnings.size.assert == 1
+      warnings.first.assert =~ /find_yield/
     end
 
   end
