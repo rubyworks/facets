@@ -1,6 +1,14 @@
 # Facets Release History
 
-## Unreleased
+## 4.3.0 / 2026-12-13
+
+This release takes in the best of several retired gems. From English
+and Language come text tools: paragraphs and sentences, numbers spelled
+out, Soundex, the Porter stemmer, and plurals and singulars. `Duration`
+and sizes in bytes, which Facets once gave to RichUnits, come back
+rewritten. NoBacksies brings callback blocks, and Functor five
+higher-order Enumerable methods. Every deprecation warning now says
+what to use instead.
 
 Changes:
 
@@ -90,7 +98,6 @@ Changes:
     answers `==` itself, so test equality with `eql?`:
     `[1,2,3].where.eql?(2)`. They come from the Functor project, which
     is retired; its `having` no longer loaded and is fixed.
-
 
 * Bug fixes
 
