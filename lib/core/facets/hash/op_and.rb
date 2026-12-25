@@ -20,12 +20,9 @@ class Hash
     case other
     when Array
       k = (keys & other)
-      Hash[*(k.zip(values_at(*k)).flatten)]
+      Hash[k.zip(values_at(*k))]
     else
-      x = (to_a & other.to_a).inject([]) do |a, kv|
-        a.concat kv; a
-      end
-      Hash[*x]
+      Hash[to_a & other.to_a]
     end
   end
 
